@@ -1,0 +1,296 @@
+/* ─── NES Emulator — Design System ─────────────────────────────────────────── */
+
+:root {
+  --bg: #0f0f14;
+  --surface: #1a1a24;
+  --surface2: #22222f;
+  --border: #2e2e42;
+  --accent: #e84040;
+  --accent2: #4080e8;
+  --text: #e8e8f0;
+  --text2: #8888aa;
+  --green: #40c870;
+  --amber: #e8a030;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Courier New', monospace;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 16px;
+}
+
+h1 {
+  font-size: 22px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.subtitle {
+  font-size: 11px;
+  color: var(--text2);
+  letter-spacing: 2px;
+  margin-bottom: 24px;
+}
+
+.main-layout {
+  display: flex;
+  gap: 20px;
+  width: 100%;
+  max-width: 960px;
+  align-items: flex-start;
+}
+
+.left-panel { display: flex; flex-direction: column; gap: 14px; flex: 1; min-width: 0; }
+.right-panel { width: 260px; flex-shrink: 0; display: flex; flex-direction: column; gap: 14px; }
+
+/* ─── NES Console Shell ─────────────────────────────────────────────────────── */
+
+.nes-shell {
+  background: linear-gradient(180deg, #2a2a3e 0%, #1e1e2e 100%);
+  border-radius: 12px 12px 24px 24px;
+  border: 2px solid var(--border);
+  padding: 16px;
+}
+
+.nes-brand {
+  text-align: center;
+  font-size: 9px;
+  letter-spacing: 6px;
+  color: var(--text2);
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.screen-bezel {
+  background: #0a0a0f;
+  border-radius: 8px;
+  padding: 10px;
+  border: 2px solid #111;
+  position: relative;
+}
+
+canvas#screen {
+  display: block;
+  width: 100%;
+  aspect-ratio: 256 / 240;
+  image-rendering: pixelated;
+  background: #000;
+  border-radius: 3px;
+}
+
+.screen-overlay {
+  position: absolute;
+  inset: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  border-radius: 3px;
+}
+
+.screen-overlay.hidden { display: none; }
+
+.overlay-text {
+  color: rgba(255,255,255,0.7);
+  font-size: 13px;
+  text-align: center;
+  line-height: 2;
+}
+
+.overlay-text span { color: var(--accent); font-size: 11px; }
+
+/* ─── D-Pad & Action Buttons ────────────────────────────────────────────────── */
+
+.nes-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 12px;
+  padding: 0 4px;
+}
+
+.dpad { position: relative; width: 72px; height: 72px; }
+
+.dpad button {
+  position: absolute; width: 23px; height: 23px;
+  background: #1a1a2e; border: 1px solid #333;
+  border-radius: 3px; color: #aaa; font-size: 10px;
+  cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0;
+  transition: background 0.05s;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.dpad button:active, .dpad button.pressed { background: #4040a0; }
+
+#d-up    { top: 0; left: 24px; }
+#d-down  { bottom: 0; left: 24px; }
+#d-left  { top: 24px; left: 0; }
+#d-right { top: 24px; right: 0; }
+
+.dpad-center {
+  position: absolute; top: 24px; left: 24px;
+  width: 23px; height: 23px;
+  background: #111; border-radius: 2px;
+}
+
+.mid-btns { display: flex; flex-direction: column; gap: 6px; align-items: center; }
+.mid-btns .row { display: flex; gap: 8px; }
+
+.mid-btn {
+  font-size: 8px; padding: 5px 10px;
+  background: #1a1a2e; border: 1px solid #333;
+  border-radius: 4px; color: #888; cursor: pointer;
+  letter-spacing: 1px; text-transform: uppercase;
+  transition: background 0.05s;
+  user-select: none;
+}
+
+.mid-btn:active { background: #2a2a4e; }
+
+.ab-btns { display: flex; gap: 12px; align-items: center; }
+
+.ab-btn {
+  width: 34px; height: 34px; border-radius: 50%;
+  border: none; font-size: 11px; font-weight: 700;
+  cursor: pointer; color: #fff; transition: filter 0.05s;
+  user-select: none; -webkit-tap-highlight-color: transparent;
+}
+
+#btn-b { background: #2040a0; }
+#btn-a { background: #a02040; }
+
+.ab-btn:active, .ab-btn.pressed { filter: brightness(1.4); }
+
+/* ─── Side Panels ───────────────────────────────────────────────────────────── */
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+
+.panel-title {
+  font-size: 10px; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--text2);
+  margin-bottom: 10px;
+}
+
+.rom-drop {
+  border: 1.5px dashed var(--border);
+  border-radius: 8px;
+  padding: 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+  font-size: 12px;
+  color: var(--text2);
+}
+
+.rom-drop:hover, .rom-drop.drag-over {
+  border-color: var(--accent);
+  background: rgba(232,64,64,0.05);
+  color: var(--text);
+}
+
+.rom-drop input { display: none; }
+
+.rom-name {
+  font-size: 12px; color: var(--green);
+  margin-top: 8px; word-break: break-all;
+  display: none;
+}
+
+/* ─── Status & Debug ────────────────────────────────────────────────────────── */
+
+.status-row {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 11px;
+}
+
+.led {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: #333; flex-shrink: 0;
+}
+
+.led.on  { background: var(--green); box-shadow: 0 0 6px var(--green); }
+.led.err { background: var(--accent); box-shadow: 0 0 6px var(--accent); }
+
+.debug-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 4px 12px; font-size: 11px;
+}
+
+.debug-row { display: flex; justify-content: space-between; }
+.debug-label { color: var(--text2); }
+.debug-val { color: var(--amber); font-family: 'Courier New', monospace; }
+
+.log {
+  background: #0a0a0f;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 10px;
+  color: var(--text2);
+  height: 120px;
+  overflow-y: auto;
+  line-height: 1.6;
+}
+
+.log .info  { color: var(--text2); }
+.log .ok    { color: var(--green); }
+.log .warn  { color: var(--amber); }
+.log .err   { color: var(--accent); }
+
+/* ─── Control Buttons ───────────────────────────────────────────────────────── */
+
+.btn-row { display: flex; gap: 8px; }
+
+.ctrl-btn {
+  flex: 1; padding: 8px;
+  background: var(--surface2); border: 1px solid var(--border);
+  border-radius: 6px; color: var(--text); font-size: 11px;
+  font-family: 'Courier New', monospace;
+  cursor: pointer; letter-spacing: 1px;
+  transition: background 0.1s;
+}
+
+.ctrl-btn:hover { background: #2a2a3e; }
+.ctrl-btn:disabled { opacity: 0.4; cursor: default; }
+.ctrl-btn.primary { background: var(--accent); border-color: var(--accent); }
+.ctrl-btn.primary:hover { background: #c03030; }
+
+/* ─── Keyboard Map ──────────────────────────────────────────────────────────── */
+
+.kbd-map { font-size: 10px; color: var(--text2); line-height: 2; }
+
+.kbd-map kbd {
+  background: var(--surface2); border: 1px solid var(--border);
+  border-radius: 3px; padding: 1px 5px; font-size: 9px;
+  color: var(--text); font-family: 'Courier New', monospace;
+  margin: 0 2px;
+}
+
+.mapper-badge {
+  display: inline-block; font-size: 9px; padding: 2px 7px;
+  background: rgba(64,128,232,0.15); border: 1px solid rgba(64,128,232,0.3);
+  border-radius: 4px; color: var(--accent2); margin-left: 6px;
+}
+
+/* ─── Responsive ────────────────────────────────────────────────────────────── */
+
+@media (max-width: 700px) {
+  .main-layout { flex-direction: column; }
+  .right-panel { width: 100%; }
+}

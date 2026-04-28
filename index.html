@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Browser-based NES emulator with 6502 CPU, PPU rendering, and iNES mapper support (0/1/2/3). Built from scratch in JavaScript.">
+<title>NES Emulator</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<h1>NES Emulator</h1>
+<p class="subtitle">6502 · PPU · iNES · Mapper 0/1/2/3</p>
+
+<div class="main-layout">
+  <div class="left-panel">
+    <div class="nes-shell">
+      <div class="nes-brand">Nintendo Entertainment System</div>
+      <div class="screen-bezel">
+        <canvas id="screen" width="256" height="240"></canvas>
+        <div class="screen-overlay" id="overlay">
+          <div class="overlay-text">
+            Load a .nes ROM to begin<br>
+            <span>Mapper 0 / 1 / 2 / 3 supported</span><br>
+            <span>Try: Donkey Kong · Super Mario Bros · Pac-Man</span>
+          </div>
+        </div>
+      </div>
+      <div class="nes-controls">
+        <div class="dpad">
+          <button id="d-up">▲</button>
+          <button id="d-left">◀</button>
+          <div class="dpad-center"></div>
+          <button id="d-right">▶</button>
+          <button id="d-down">▼</button>
+        </div>
+        <div class="mid-btns">
+          <div class="row">
+            <button class="mid-btn" id="btn-select">SELECT</button>
+            <button class="mid-btn" id="btn-start">START</button>
+          </div>
+        </div>
+        <div class="ab-btns">
+          <button class="ab-btn" id="btn-b">B</button>
+          <button class="ab-btn" id="btn-a">A</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="right-panel">
+    <div class="panel">
+      <div class="panel-title">Load ROM</div>
+      <div class="rom-drop" id="rom-drop">
+        <div>Drop .nes file here</div>
+        <div style="font-size:10px;margin-top:4px;color:#555">or click to browse</div>
+        <input type="file" id="rom-input" accept=".nes">
+      </div>
+      <div class="rom-name" id="rom-name"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">Status</div>
+      <div class="status-row" style="margin-bottom:8px">
+        <div class="led" id="power-led"></div>
+        <span id="status-text" style="color:var(--text2)">No ROM loaded</span>
+      </div>
+      <div class="debug-grid" id="debug-grid">
+        <div class="debug-row"><span class="debug-label">PC</span><span class="debug-val" id="d-pc">$0000</span></div>
+        <div class="debug-row"><span class="debug-label">A</span><span class="debug-val" id="d-a">$00</span></div>
+        <div class="debug-row"><span class="debug-label">X</span><span class="debug-val" id="d-x">$00</span></div>
+        <div class="debug-row"><span class="debug-label">Y</span><span class="debug-val" id="d-y">$00</span></div>
+        <div class="debug-row"><span class="debug-label">SP</span><span class="debug-val" id="d-sp">$FF</span></div>
+        <div class="debug-row"><span class="debug-label">Flags</span><span class="debug-val" id="d-flags">--------</span></div>
+        <div class="debug-row"><span class="debug-label">Frame</span><span class="debug-val" id="d-frame">0</span></div>
+        <div class="debug-row"><span class="debug-label">Scanline</span><span class="debug-val" id="d-scanline">0</span></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">Controls</div>
+      <div class="btn-row" style="margin-bottom:8px">
+        <button class="ctrl-btn primary" id="btn-run" disabled>▶ RUN</button>
+        <button class="ctrl-btn" id="btn-pause" disabled>⏸ PAUSE</button>
+        <button class="ctrl-btn" id="btn-reset" disabled>↺ RESET</button>
+      </div>
+      <div class="kbd-map">
+        <kbd>↑↓←→</kbd> D-pad &nbsp; <kbd>Z</kbd> A &nbsp; <kbd>X</kbd> B<br>
+        <kbd>Enter</kbd> Start &nbsp; <kbd>Shift</kbd> Select
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">Log</div>
+      <div class="log" id="log"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">Keyboard Map</div>
+      <div class="kbd-map">
+        NES → Keyboard<br>
+        <kbd>A</kbd> → <kbd>Z</kbd> &nbsp;
+        <kbd>B</kbd> → <kbd>X</kbd><br>
+        <kbd>START</kbd> → <kbd>Enter</kbd><br>
+        <kbd>SELECT</kbd> → <kbd>Shift</kbd><br>
+        <kbd>D-PAD</kbd> → Arrow keys
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
